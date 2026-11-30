@@ -6,7 +6,7 @@ import { useState } from "react";
 export default function Layout() {
 
     const location = useLocation();
-    const currentPage = menuItems
+    const currentPage = menuItems["MANAGER"]
         .flatMap(group => group.items)
         .find(item => item.path === location.pathname);
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);

@@ -10,12 +10,12 @@ export default function Table() {
                 {/* Table Header */}
                 <thead className="bg-(--color-input-background)">
                     <tr>
-                        <th className="border-b border-(--color-border) px-4 py-5 text-sm font-bold text-(--primary-dark)">
+                        <th className="border-b border-(--color-border) px-4 py-5 text-sm font-bold text-(--primary-color)">
                             Employee Name
                         </th>
 
 
-                        <th className="border-b border-(--color-border) px-4 py-5 text-sm font-bold text-(--primary-dark)">
+                        <th className="border-b border-(--color-border) px-4 py-5 text-sm font-bold text-(--primary-color)">
                             Status
                         </th>
                     </tr>

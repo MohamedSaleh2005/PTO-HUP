@@ -13,7 +13,7 @@ export default function App() {
 
       {/* Application Pages */}
       <Route element={<Layout />}>
-        {menuItems.flatMap((group) =>
+        {menuItems["MANAGER"].flatMap((group) =>
           group.items.map((item) => (
             <Route key={item.path} path={item.path} element={item.element} />
           ))

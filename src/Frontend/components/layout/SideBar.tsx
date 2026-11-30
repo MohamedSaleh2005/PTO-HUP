@@ -40,7 +40,7 @@ function SideBar({ isSidebarOpen, onClose }: SideBarProps) {
                 {/* Navigation */}
                 <nav className="flex-1 space-y-7 overflow-y-auto px-4 py-7">
 
-                    {menuItems.map((group) => (
+                    {menuItems["MANAGER"].map((group) => (
                         <div key={group.title}>
                             <p className="mb-3 px-3 text-xs font-bold tracking-wider text-(--text-muted)">{group.title}</p>
                             <div className="space-y-1">
