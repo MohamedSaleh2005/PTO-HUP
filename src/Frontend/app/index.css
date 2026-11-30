@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand */
+  --primary-color: #3ea0fc;
+  --primary-dark: #1685E8;
+
+  /* Backgrounds */
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-input-background: #F5F9FF;
+
+  /* Text */
+  --text-color: #FFFFFF;
+  --text-primary: #1E293B;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+
+  /* Borders */
+  --color-border: #E2EFFF;
+  --color-input-border: #DCEBFA;
+
+  /* Status */
+  --color-pending: #D97706;
+  --color-approved: #16A34A;
+  --color-rejected: #DC2626;
+  --color-cancelled: #64748B;
+}
+
+
+
+
+
+/* PTO - Aurora Button */
+.aurora-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  
+  padding: 10px 20px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--primary-dark)
+  );
+
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+
+  box-shadow: 0 4px 10px rgba(62, 160, 252, 0.18);
+
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Shine Effect */
+.aurora-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 80%
+  );
+
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+  z-index: -1;
+}
+
+/* Hover */
+.aurora-btn:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    var(--primary-dark),
+    #0876D5
+  );
+
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(62, 160, 252, 0.26);
+}
+
+.aurora-btn:hover:not(:disabled)::before {
+  transform: translateX(120%);
+}
+
+/* Active */
+.aurora-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 5px rgba(62, 160, 252, 0.2);
+}
+
+/* Focus */
+.aurora-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(62, 160, 252, 0.2);
+}
+
+/* Disabled */
+.aurora-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Loading Spinner */
+.aurora-btn__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: aurora-spin 0.7s linear infinite;
+}
+
+@keyframes aurora-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-btn,
+  .aurora-btn::before,
+  .aurora-btn__spinner {
+    transition: none;
+    animation: none;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Main Layout */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.page-content {
+  flex: 1;
+  padding: 24px;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 256px;
+  height: 100vh;
+  flex-shrink: 0;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+.sidebar-mobile-header {
+  display: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    width: 256px;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .sidebar-mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+  }
+
+  .page-content {
+    padding: 16px;
+  }
+}
