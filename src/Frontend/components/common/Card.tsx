@@ -1,13 +1,18 @@
 
-import { FiUsers, FiClock, FiCheckCircle, FiXCircle } from "react-icons/fi";
+import type { IconType } from "react-icons";
 
-export default function DashboardCard() {
-    const cards = [
-        { title: "Total Employees", value: "248", description: "Active employees", icon: FiUsers },
-        { title: "Pending Requests", value: "18", description: "Awaiting approval", icon: FiClock },
-        { title: "Approved Requests", value: "126", description: "This month", icon: FiCheckCircle },
-        { title: "Rejected Requests", value: "12", description: "This month", icon: FiXCircle },
-    ];
+type Card = {
+    title: string;
+    value: string;
+    description: string;
+    icon: IconType;
+};
+
+type DashboardCardProps = {
+    cards: Card[];
+};
+export default function Card({ cards }: DashboardCardProps) {
+
 
     return (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">

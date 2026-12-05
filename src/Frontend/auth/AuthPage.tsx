@@ -88,7 +88,7 @@ function AuthPage() {
                         </div>
 
                         {/* Submit Button */}
-                        <Link to="/manager/dashboard" className="aurora-btn w-full " >Sign In<FiArrowRight className="text-xl transition-transform group-hover:translate-x-1" /></Link>
+                        <Link to="/manager/dashboard" className="aurora-btn" >Sign In<FiArrowRight className="text-xl transition-transform group-hover:translate-x-1" /></Link>
 
                     </form>
 
